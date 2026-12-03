@@ -1,0 +1,22 @@
+.positieve-melding {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--background-brand-light);
+  border-radius: var(--radius);
+  color: var(--color-brand-dark);
+  animation: fade-in-up var(--duration-slow) var(--ease-out) var(--duration-medium) backwards;
+}
+
+.positieve-melding__icoon {
+  flex-shrink: 0;
+  inline-size: var(--icon-xl);
+  block-size: var(--icon-xl);
+  stroke-width: var(--icon-stroke);
+}
+
+/* Nieuwe tekst schuift zacht in wanneer de melding wisselt */
+.positieve-melding__tekst {
+  animation: fade-in-up var(--duration-medium) var(--ease-out) backwards;
+}

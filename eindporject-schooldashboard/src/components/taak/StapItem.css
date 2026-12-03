@@ -1,0 +1,31 @@
+.stap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+}
+
+.stap__label {
+  cursor: pointer;
+  color: var(--color-normal);
+  transition: color var(--duration-medium) var(--ease-out);
+}
+
+/* Doorhaling als achtergrondlijn, zodat ze van links naar rechts kan groeien */
+.stap__tekst {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left 55%;
+  background-size: 0% var(--border-width);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size var(--duration-slow) var(--ease-out);
+}
+
+.stap__label--done {
+  color: var(--color-soft);
+}
+
+.stap__label--done .stap__tekst {
+  background-size: 100% var(--border-width);
+}

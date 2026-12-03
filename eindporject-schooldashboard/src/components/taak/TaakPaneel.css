@@ -1,0 +1,73 @@
+.taakpaneel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  inline-size: 100%;
+  padding-block: var(--space-2);
+}
+
+.taakpaneel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.taakpaneel__punt {
+  inline-size: var(--dot-size);
+  block-size: var(--dot-size);
+  border-radius: var(--radius-full);
+  background: var(--color-soft);
+}
+
+.taakpaneel__deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.taakpaneel__deadline-icoon {
+  inline-size: var(--icon-m);
+  block-size: var(--icon-m);
+  stroke-width: var(--icon-stroke);
+}
+
+.taakpaneel__titel {
+  text-align: center;
+}
+
+.taakpaneel__acties {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.taakpaneel__scheiding {
+  inline-size: 100%;
+  margin: 0;
+  border: 0;
+  border-block-start: var(--border-width) solid var(--border-color-normal);
+}
+
+.taakpaneel__stappen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  inline-size: 100%;
+}
+
+.taakpaneel__stappenkop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.taakpaneel__lijst {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

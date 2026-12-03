@@ -1,0 +1,22 @@
+.focussessie__status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.focussessie__rij {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.focussessie__icoon {
+  flex-shrink: 0;
+  inline-size: var(--icon-xl);
+  block-size: var(--icon-xl);
+  stroke-width: var(--icon-stroke);
+}
+
+.focussessie__stop {
+  align-self: flex-start;
+}

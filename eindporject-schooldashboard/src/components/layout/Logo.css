@@ -1,0 +1,30 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logo__beeldmerk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--logo-size);
+  block-size: var(--logo-size);
+  background: var(--logo-mark);
+  border-radius: var(--radius);
+}
+
+.logo__symbool {
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+  stroke-width: var(--icon-stroke);
+  color: var(--logo-symbol);
+}
+
+.logo__woordmerk {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-medium);
+  font-size: var(--type-scale-3);
+  line-height: var(--type-line-height-3);
+  color: var(--logo-text);
+}

@@ -1,0 +1,158 @@
+﻿/* Design tokens uit Figma (Eindopdracht – Kalm) */
+:root {
+  color-scheme: light dark;
+
+  /* Kleuren – tekst */
+  --color-normal: #171a1c;
+  --color-soft: #5d5f60;
+  --color-brand: #33658c;
+  --color-brand-dark: #295170;
+  --color-on-brand: #ffffff;
+
+  /* Kleuren – achtergrond */
+  --background-layer-1: #f3f4f4;
+  --background-layer-2: #ffffff;
+  --background-layer-3: #ffffff;
+  --background-layer-4: #dcdddd;
+  --background-brand: #33658c;
+  --background-brand-hover: #295170;
+  --background-brand-light: #d6e0e8;
+
+  /* Kleuren – randen */
+  --border-color-soft: #dcdddd;
+  --border-color-normal: #b9babb;
+  --border-color-hard: #8b8d8e;
+  --border-color-brand: #33658c;
+
+  /* Kleuren – grafieken */
+  --chart-default: #5c84a3;
+  --chart-highlight: #295170;
+  --chart-empty: #dcdddd;
+
+  /* Logo */
+  --logo-mark: #33658c;
+  --logo-symbol: #ffffff;
+  --logo-text: #171a1c;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  /* Radius */
+  --radius-s: 6px;
+  --radius: 12px;
+  --radius-l: 24px;
+  --radius-full: 999px;
+
+  /* Randdiktes */
+  --border-width: 1px;
+  --border-width-m: 1.5px;
+  --border-width-accent: 3px;
+
+  /* Typografie */
+  --type-family-body: "Config Variable", "Config", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --type-family-heading: "Acumin Pro", "Acumin Variable Concept", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --type-weight-normal: 400;
+  --type-weight-medium: 500;
+  --type-weight-bold: 600;
+
+  --type-scale-1: 13px;
+  --type-scale-2: 16px;
+  --type-scale-3: 20px;
+  --type-scale-4: 25px;
+  --type-scale-5: 31px;
+  --type-scale-8: 61px;
+
+  --type-line-height-1: 20px;
+  --type-line-height-2: 24px;
+  --type-line-height-3: 28px;
+  --type-line-height-4: 32px;
+  --type-line-height-5: 40px;
+  --type-line-height-8: 64px;
+
+  --type-tracking-small: 0.01em;
+  --type-tracking-heading: -0.01em;
+  --type-tracking-display: -0.02em;
+
+  /* Icoongroottes */
+  --icon-s: 14px;
+  --icon-m: 16px;
+  --icon-l: 18px;
+  --icon-xl: 20px;
+  --icon-stroke: 2;
+
+  /* Componentmaten */
+  --control-s: 24px;
+  --control-m: 40px;
+  --logo-size: 32px;
+  --bar-height: 8px;
+  --dot-size: 4px;
+  --sidebar-width: 240px;
+  --column-left: 280px;
+  --column-right: 320px;
+  --timer-size: 280px;
+  --timer-ring: 3.5%;
+
+  /* Schaduw */
+  --shadow-tab: 0 1px 1.5px var(--shadow-color);
+  --shadow-color: rgb(0 0 0 / 0.12);
+
+  /* Animatie */
+  --duration: 150ms;
+  --duration-medium: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --stagger: 40ms;
+  --motion-offset: var(--space-2);
+  --motion-offset-groot: var(--space-4);
+  --press-scale: 0.97;
+}
+
+/* Donker thema – volgt automatisch het systeemthema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Kleuren – tekst */
+    --color-normal: #e8eaeb;
+    --color-soft: #a3a6a8;
+    --color-brand: #8fb4d3;
+    --color-brand-dark: #b5cfe4;
+    --color-on-brand: #ffffff;
+
+    /* Kleuren – achtergrond */
+    --background-layer-1: #121416;
+    --background-layer-2: #1b1e20;
+    --background-layer-3: #23272a;
+    --background-layer-4: #2e3337;
+    --background-brand: #3a6f98;
+    --background-brand-hover: #4a80aa;
+    --background-brand-light: #1f3446;
+
+    /* Kleuren – randen */
+    --border-color-soft: #2a2e31;
+    --border-color-normal: #3d4246;
+    --border-color-hard: #5f6467;
+    --border-color-brand: #6c9cc2;
+
+    /* Kleuren – grafieken */
+    --chart-default: #5c84a3;
+    --chart-highlight: #8fb4d3;
+    --chart-empty: #2e3337;
+
+    /* Logo */
+    --logo-mark: #3a6f98;
+    --logo-symbol: #ffffff;
+    --logo-text: #e8eaeb;
+
+    /* Schaduw */
+    --shadow-color: rgb(0 0 0 / 0.5);
+  }
+}

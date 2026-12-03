@@ -1,0 +1,38 @@
+.navitem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  color: var(--color-normal);
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-medium);
+  font-size: var(--type-scale-2);
+  line-height: var(--type-line-height-2);
+  transition:
+    background-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.navitem:hover {
+  background: var(--background-layer-1);
+}
+
+.navitem[aria-current="page"] {
+  background: var(--background-brand-light);
+  color: var(--color-brand);
+  font-weight: var(--type-weight-bold);
+}
+
+.navitem__icoon {
+  flex-shrink: 0;
+  inline-size: var(--icon-xl);
+  block-size: var(--icon-xl);
+  stroke-width: var(--icon-stroke);
+}
+
+.navitem__label {
+  flex: 1;
+  min-width: 0;
+}

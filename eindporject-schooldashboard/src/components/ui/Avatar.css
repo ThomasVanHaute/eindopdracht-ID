@@ -1,0 +1,11 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--control-m);
+  block-size: var(--control-m);
+  border-radius: var(--radius-full);
+  background: var(--background-brand-light);
+  color: var(--color-brand);
+}

@@ -1,0 +1,17 @@
+.voortgangsbalk {
+  display: flex;
+  inline-size: 100%;
+  block-size: var(--bar-height);
+  background: var(--background-layer-4);
+  border-radius: var(--radius-full);
+  overflow: clip;
+}
+
+.voortgangsbalk__voortgang {
+  inline-size: var(--voortgang, 0%);
+  block-size: 100%;
+  background: var(--chart-highlight);
+  border-radius: var(--radius-full);
+  transition: inline-size var(--duration-slow) var(--ease-out);
+  animation: groei-x var(--duration-slow) var(--ease-out) var(--duration-medium) backwards;
+}

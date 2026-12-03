@@ -1,0 +1,24 @@
+.segment {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  block-size: var(--bar-height);
+  border-radius: var(--radius-full);
+  background: var(--background-layer-4);
+  overflow: clip;
+}
+
+.segment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--chart-highlight);
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
+.segment--klaar::after {
+  scale: 1 1;
+}

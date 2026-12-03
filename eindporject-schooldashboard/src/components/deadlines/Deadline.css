@@ -1,0 +1,34 @@
+.deadline {
+  position: relative;
+  border-radius: var(--radius);
+  transition: background-color var(--duration) var(--ease-out);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2);
+}
+
+.deadline:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--border-width);
+  background: var(--border-color-normal);
+}
+
+.deadline__tekst {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.deadline__datum {
+  white-space: nowrap;
+}
+
+.deadline:hover {
+  background: var(--background-layer-1);
+}

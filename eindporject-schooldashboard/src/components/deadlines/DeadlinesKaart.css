@@ -1,0 +1,13 @@
+.deadlines__lijst {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.deadlines__groep {
+  animation: fade-in-up var(--duration-medium) var(--ease-out) backwards;
+}
+
+.deadlines__groep + .deadlines__groep {
+  animation-delay: var(--stagger);
+}

@@ -1,0 +1,32 @@
+.studiemateriaal {
+  gap: 0;
+}
+
+/* Inklappen: de rij gaat van 1fr naar 0fr, zodat de hoogte vloeiend animeert */
+.studiemateriaal__inhoud {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    opacity var(--duration-medium) var(--ease-out);
+}
+
+.studiemateriaal__binnen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  overflow: clip;
+  padding-block-start: var(--space-5);
+}
+
+.studiemateriaal--ingeklapt .studiemateriaal__inhoud {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.studiemateriaal__bestanden {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

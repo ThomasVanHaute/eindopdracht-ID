@@ -1,0 +1,72 @@
+/* Tekststijlen uit Figma */
+.text-display {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-bold);
+  font-size: var(--type-scale-8);
+  line-height: var(--type-line-height-8);
+  letter-spacing: var(--type-tracking-display);
+}
+
+.text-heading-1 {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-bold);
+  font-size: var(--type-scale-5);
+  line-height: var(--type-line-height-5);
+  letter-spacing: var(--type-tracking-heading);
+}
+
+.text-heading-2 {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-bold);
+  font-size: var(--type-scale-4);
+  line-height: var(--type-line-height-4);
+  letter-spacing: var(--type-tracking-heading);
+}
+
+.text-heading-3 {
+  font-family: var(--type-family-heading);
+  font-weight: var(--type-weight-medium);
+  font-size: var(--type-scale-3);
+  line-height: var(--type-line-height-3);
+}
+
+.text-body {
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-normal);
+  font-size: var(--type-scale-2);
+  line-height: var(--type-line-height-2);
+}
+
+.text-body-medium {
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-medium);
+  font-size: var(--type-scale-2);
+  line-height: var(--type-line-height-2);
+}
+
+.text-body-bold {
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-bold);
+  font-size: var(--type-scale-2);
+  line-height: var(--type-line-height-2);
+}
+
+.text-small {
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-normal);
+  font-size: var(--type-scale-1);
+  line-height: var(--type-line-height-1);
+  letter-spacing: var(--type-tracking-small);
+}
+
+.text-small-bold {
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-bold);
+  font-size: var(--type-scale-1);
+  line-height: var(--type-line-height-1);
+  letter-spacing: var(--type-tracking-small);
+}
+
+.text-soft {
+  color: var(--color-soft);
+}

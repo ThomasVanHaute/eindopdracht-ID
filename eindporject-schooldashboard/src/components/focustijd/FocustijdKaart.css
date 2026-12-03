@@ -1,0 +1,31 @@
+.focustijd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.focustijd__samenvatting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.focustijd__cijfers {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.focustijd__totaal,
+.focustijd__doel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.focustijd__doel {
+  align-items: flex-end;
+  text-align: end;
+}

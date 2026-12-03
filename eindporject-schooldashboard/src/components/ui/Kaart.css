@@ -1,0 +1,46 @@
+.kaart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--background-layer-2);
+  border: var(--border-width) solid var(--border-color-normal);
+  border-radius: var(--radius-l);
+  overflow: clip;
+  width: 100%;
+}
+
+.kaart__kop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.kaart__titelrij {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kaart__titel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Elke kaart krijgt een eigen naam, zodat ze apart in- en uitschuift
+   in plaats van van grootte te morphen naar een andere kaart */
+.kaart--transitie-links,
+.kaart--transitie-rechts {
+  view-transition-name: var(--transitie-naam);
+}
+
+.kaart--transitie-links {
+  view-transition-class: kaart-links;
+}
+
+.kaart--transitie-rechts {
+  view-transition-class: kaart-rechts;
+}

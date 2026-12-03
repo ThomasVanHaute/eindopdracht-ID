@@ -1,0 +1,44 @@
+.kalenderblok {
+  position: absolute;
+  inset-inline: var(--kalender-blok-inset) 0;
+  inset-block-start: calc(var(--kalender-offset) + var(--start) * var(--uur-hoogte) + var(--kalender-tussenruimte) / 2);
+  block-size: calc(var(--duur) * var(--uur-hoogte) - var(--kalender-tussenruimte));
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-2) 0;
+  border-radius: var(--radius-s);
+  border-inline-start: var(--border-width-accent) solid var(--border-color-normal);
+  background: var(--background-layer-1);
+  overflow: clip;
+}
+
+.kalenderblok__info {
+  color: var(--color-soft);
+}
+
+.kalenderblok--voorbij {
+  color: var(--color-soft);
+}
+
+.kalenderblok--volgende {
+  background: var(--background-brand-light);
+  border-inline-start-color: var(--border-color-brand);
+}
+
+.kalenderblok--gepland {
+  border-inline-start-color: var(--border-color-hard);
+}
+
+.kalenderblok--werk {
+  background: var(--background-layer-4);
+  border-inline-start-color: var(--border-color-hard);
+}
+
+.kalenderblok--vrij {
+  align-items: center;
+  justify-content: center;
+  padding-block-start: 0;
+  background: transparent;
+  border: var(--border-width) dashed var(--border-color-normal);
+  text-align: center;
+}

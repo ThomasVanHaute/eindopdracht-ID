@@ -1,0 +1,40 @@
+.dagkalender {
+  --uur-hoogte: 54px;
+  --kalender-label-breedte: var(--space-8);
+  --kalender-lijn-inset: var(--space-9);
+  --kalender-blok-inset: calc(var(--space-9) + var(--space-1));
+  --kalender-offset: calc(var(--type-line-height-1) / 2);
+  --kalender-tussenruimte: 2px;
+
+  position: relative;
+  inline-size: 100%;
+  block-size: calc(var(--aantal-uren) * var(--uur-hoogte) + var(--type-line-height-1));
+}
+
+.dagkalender__uren,
+.dagkalender__blokken {
+  position: absolute;
+  inset: 0;
+}
+
+.dagkalender__uur {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--start) * var(--uur-hoogte));
+  display: flex;
+  align-items: center;
+  block-size: var(--type-line-height-1);
+}
+
+.dagkalender__uurlabel {
+  inline-size: var(--kalender-label-breedte);
+  text-align: end;
+}
+
+.dagkalender__uurlijn {
+  position: absolute;
+  inset-inline: var(--kalender-lijn-inset) 0;
+  inset-block-start: 50%;
+  block-size: var(--border-width);
+  background: var(--border-color-soft);
+}

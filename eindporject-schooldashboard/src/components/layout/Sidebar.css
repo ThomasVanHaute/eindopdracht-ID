@@ -1,0 +1,29 @@
+.sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  inline-size: var(--sidebar-width);
+  flex-shrink: 0;
+  block-size: 100vh;
+  padding: var(--space-6) var(--space-4);
+  background: var(--background-layer-2);
+  border-inline-end: var(--border-width) solid var(--border-color-normal);
+}
+
+.sidebar__boven {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.sidebar__logo {
+  padding-inline-start: var(--space-2);
+}
+
+.sidebar__lijst {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}

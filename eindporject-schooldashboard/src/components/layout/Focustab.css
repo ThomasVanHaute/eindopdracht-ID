@@ -1,0 +1,37 @@
+.focustab {
+  position: fixed;
+  inset-inline-end: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border: 0;
+  border-start-start-radius: var(--radius);
+  border-end-start-radius: var(--radius);
+  background: var(--background-brand);
+  color: var(--color-on-brand);
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    padding var(--duration-medium) var(--ease-out);
+  view-transition-name: focustab;
+  z-index: 10;
+}
+
+.focustab:hover {
+  background: var(--background-brand-hover);
+  padding-inline-end: var(--space-3);
+}
+
+.focustab__icoon {
+  inline-size: var(--icon-xl);
+  block-size: var(--icon-xl);
+  stroke-width: var(--icon-stroke);
+}
+
+.focustab__label {
+  writing-mode: vertical-rl;
+}

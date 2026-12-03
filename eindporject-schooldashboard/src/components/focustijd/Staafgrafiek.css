@@ -1,0 +1,116 @@
+.staafgrafiek {
+  --grafiek-hoogte: 120px;
+  --as-breedte: var(--space-7);
+  --staaf-breedte: var(--space-5);
+  --leeg-hoogte: var(--space-1);
+
+  margin: 0;
+  inline-size: 100%;
+}
+
+.staafgrafiek__plot {
+  position: relative;
+  padding-inline-start: var(--as-breedte);
+  padding-block-start: calc(var(--type-line-height-1) + var(--space-2));
+}
+
+.staafgrafiek__raster {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--type-line-height-1) + var(--space-2));
+  block-size: var(--grafiek-hoogte);
+}
+
+.staafgrafiek__rasterlijn {
+  position: absolute;
+  inset-inline: var(--as-breedte) 0;
+  inset-block-end: calc(var(--positie) * 100%);
+  block-size: var(--border-width);
+  background: var(--border-color-normal);
+}
+
+.staafgrafiek__rasterlijn--nul {
+  background: var(--border-color-hard);
+}
+
+.staafgrafiek__as-label {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--space-2));
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+
+.staafgrafiek__staven {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+}
+
+.staafgrafiek__kolom {
+  display: grid;
+  grid-template-rows: var(--grafiek-hoogte) auto;
+  justify-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.staafgrafiek__waarde,
+.staafgrafiek__staaf {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+}
+
+.staafgrafiek__staaf {
+  inline-size: var(--staaf-breedte);
+  block-size: calc(var(--waarde) * var(--grafiek-hoogte));
+  background: var(--chart-default);
+  border-start-start-radius: var(--radius-s);
+  border-start-end-radius: var(--radius-s);
+}
+
+.staafgrafiek__waarde {
+  margin-block-end: calc(var(--waarde) * var(--grafiek-hoogte) + var(--space-1));
+  white-space: nowrap;
+  color: var(--color-normal);
+}
+
+.staafgrafiek__dag {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block-start: var(--space-2);
+  color: var(--color-soft);
+}
+
+.staafgrafiek__kolom--vandaag .staafgrafiek__staaf {
+  background: var(--chart-highlight);
+}
+
+.staafgrafiek__kolom--vandaag .staafgrafiek__waarde,
+.staafgrafiek__kolom--vandaag .staafgrafiek__dag {
+  font-weight: var(--type-weight-bold);
+  color: var(--color-normal);
+}
+
+.staafgrafiek__vandaag {
+  font-weight: var(--type-weight-normal);
+  color: var(--color-soft);
+}
+
+.staafgrafiek__kolom--toekomst .staafgrafiek__staaf {
+  block-size: var(--leeg-hoogte);
+  background: var(--chart-empty);
+  border-radius: 0;
+}
+
+/* Animatie: staven groeien vanaf de nullijn, gestaffeld per dag */
+.staafgrafiek__staaf {
+  transform-origin: bottom center;
+  animation: groei-y var(--duration-slow) var(--ease-out) calc(var(--index) * var(--stagger)) backwards;
+}
+
+.staafgrafiek__waarde {
+  animation: fade-in var(--duration-medium) var(--ease-out) calc(var(--index) * var(--stagger) + var(--duration-medium)) backwards;
+}

@@ -1,0 +1,11 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  block-size: var(--type-line-height-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--background-brand);
+  color: var(--color-on-brand);
+}

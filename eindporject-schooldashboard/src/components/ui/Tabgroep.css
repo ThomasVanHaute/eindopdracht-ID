@@ -1,0 +1,52 @@
+/* Gedeeld door Tabgroep (role="tablist") en Filter (radioknoppen) */
+.tabgroep {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--background-layer-4);
+  border-radius: var(--radius);
+  inline-size: 100%;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--color-soft);
+  font-family: var(--type-family-body);
+  font-weight: var(--type-weight-normal);
+  font-size: var(--type-scale-1);
+  line-height: var(--type-line-height-1);
+  letter-spacing: var(--type-tracking-small);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    color var(--duration-medium) var(--ease-out),
+    box-shadow var(--duration-medium) var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--color-normal);
+}
+
+.tabgroep--vol .tab {
+  flex: 1;
+}
+
+.tab[aria-selected="true"],
+.tab:has(input:checked) {
+  background: var(--background-layer-2);
+  color: var(--color-normal);
+  font-weight: var(--type-weight-bold);
+  box-shadow: var(--shadow-tab);
+}
+
+.tab:has(input:focus-visible) {
+  outline: 2px solid var(--border-color-brand);
+  outline-offset: 2px;
+}

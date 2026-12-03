@@ -1,0 +1,30 @@
+.kruimelpad__lijst {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.kruimelpad__item {
+  display: inline-flex;
+}
+
+.kruimelpad__link {
+  transition: color var(--duration) var(--ease-out);
+}
+
+.kruimelpad__link:hover {
+  color: var(--color-normal);
+  text-decoration: underline;
+}
+
+.kruimelpad__scheiding {
+  display: inline-flex;
+  color: var(--color-soft);
+}
+
+.kruimelpad__scheiding svg {
+  inline-size: var(--icon-s);
+  block-size: var(--icon-s);
+  stroke-width: var(--icon-stroke);
+}

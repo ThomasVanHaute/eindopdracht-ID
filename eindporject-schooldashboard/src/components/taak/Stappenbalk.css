@@ -1,0 +1,5 @@
+.stappenbalk {
+  display: flex;
+  gap: var(--space-1);
+  inline-size: 100%;
+}

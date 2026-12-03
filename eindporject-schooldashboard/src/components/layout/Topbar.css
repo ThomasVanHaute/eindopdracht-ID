@@ -1,0 +1,13 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  inline-size: 100%;
+}
+
+.topbar__acties {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

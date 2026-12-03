@@ -1,0 +1,48 @@
+.knop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius);
+  border: var(--border-width) solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--duration), border-color var(--duration);
+}
+
+.knop__icoon {
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+  stroke-width: var(--icon-stroke);
+  flex-shrink: 0;
+}
+
+.knop--primary {
+  background: var(--background-brand);
+  color: var(--color-on-brand);
+}
+
+.knop--primary:hover {
+  background: var(--background-brand-hover);
+}
+
+.knop--secondary {
+  background: var(--background-layer-3);
+  border-color: var(--border-color-hard);
+  color: var(--color-normal);
+}
+
+.knop--secondary:hover {
+  background: var(--background-layer-1);
+}
+
+.knop {
+  transition:
+    background-color var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    scale var(--duration) var(--ease-out);
+}
+
+.knop:active {
+  scale: var(--press-scale);
+}

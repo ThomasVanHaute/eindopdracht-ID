@@ -1,0 +1,20 @@
+.timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--timer-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  border: calc(var(--timer-size) * 0.035) solid var(--background-brand-light);
+}
+
+.timer__midden {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+

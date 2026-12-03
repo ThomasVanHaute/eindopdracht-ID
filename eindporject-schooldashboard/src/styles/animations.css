@@ -1,0 +1,115 @@
+/* Gedeelde keyframes. Rustig en kort: Kalm mag nooit opjagen. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-offset);
+  }
+}
+
+@keyframes groei-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes groei-x {
+  from {
+    inline-size: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* Focusmodus: view transitions (Focustab opent de focusmodus met een view transition) */
+@keyframes schuif-uit-links {
+  to {
+    opacity: 0;
+    translate: calc(var(--motion-offset-groot) * -1) 0;
+  }
+}
+
+@keyframes schuif-in-links {
+  from {
+    opacity: 0;
+    translate: calc(var(--motion-offset-groot) * -1) 0;
+  }
+}
+
+@keyframes schuif-uit-rechts {
+  to {
+    opacity: 0;
+    translate: var(--motion-offset-groot) 0;
+  }
+}
+
+@keyframes schuif-in-rechts {
+  from {
+    opacity: 0;
+    translate: var(--motion-offset-groot) 0;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+/* Kaarten die verdwijnen schuiven naar buiten, nieuwe kaarten schuiven
+   in op hun eigen grootte (geen morph tussen twee verschillende kaarten) */
+::view-transition-old(*.kaart-links) {
+  animation: schuif-uit-links var(--duration-medium) var(--ease-in-out) both;
+}
+
+::view-transition-new(*.kaart-links) {
+  animation: schuif-in-links var(--duration-slow) var(--ease-out) var(--duration) both;
+}
+
+::view-transition-old(*.kaart-rechts) {
+  animation: schuif-uit-rechts var(--duration-medium) var(--ease-in-out) both;
+}
+
+::view-transition-new(*.kaart-rechts) {
+  animation: schuif-in-rechts var(--duration-slow) var(--ease-out) var(--duration) both;
+}
+
+/* Geen morph van positie of grootte voor de kaarten zelf */
+::view-transition-group(*.kaart-links),
+::view-transition-group(*.kaart-rechts) {
+  animation: none;
+}
+
+/* Toegankelijkheid: minder beweging als de gebruiker dat vraagt */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
