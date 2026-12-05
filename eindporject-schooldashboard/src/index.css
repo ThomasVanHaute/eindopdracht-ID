@@ -61,7 +61,7 @@ a {
 }
 
 :focus-visible {
-  outline: var(--focus-ring) solid var(--border-color-brand);
+  outline: var(--focus-ring) solid var(--outline-color-default);
   outline-offset: var(--focus-ring);
 }
 

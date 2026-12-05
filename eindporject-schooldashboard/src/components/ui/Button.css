@@ -23,7 +23,7 @@
 }
 
 .knop--primary:hover {
-  background: var(--background-brand-hover);
+  background: var(--background-brand-dark);
 }
 
 .knop--secondary {

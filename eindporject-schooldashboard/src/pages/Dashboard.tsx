@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { breakpoints } from "../breakpoints";
 import DeadlinesKaart from "../components/deadlines/DeadlinesKaart";
@@ -55,25 +55,40 @@ export default function Dashboard() {
   const [zonderTaak, setZonderTaak] = useState(false);
   const titelRef = useRef<HTMLHeadingElement>(null);
   const [status, setStatus] = useState<FocusStatus>("gestopt");
-  const [seconden, setSeconden] = useState(0);
+  // Timer op basis van tijdstempels: werkt ook als de browser timers in een
+  // achtergrond-tabblad vertraagt (dan zou "tikken tellen" achterlopen)
+  const [opgebouwdMs, setOpgebouwdMs] = useState(0); // tijd van vorige stukken (voor een pauze)
+  const [gestartOp, setGestartOp] = useState<number | null>(null); // start van het lopende stuk
+  const [klok, setKlok] = useState(() => Date.now()); // laatst opgehaald tijdstip
   const [materiaalIngeklapt, setMateriaalIngeklapt] = useState(false);
   const [meldingenTot, setMeldingenTot] = useState("");
 
   const focusModus = status !== "gestopt";
   const actieveTaak = taken.find((t) => t.id === actieveTaakId) ?? taken[0];
   const taak = zonderTaak ? null : actieveTaak;
+  const lopendMs = gestartOp === null ? 0 : Math.max(0, klok - gestartOp);
+  const seconden = Math.floor((opgebouwdMs + lopendMs) / 1000);
 
-  // Timer telt alleen op zolang de focus actief is (niet bij pauze)
+  // Zolang de timer loopt: elke seconde het huidige tijdstip ophalen zodat het
+  // scherm ververst. De interval telt zelf niets, de tijd komt uit Date.now().
   useEffect(() => {
-    if (status !== "actief") return;
-    const interval = window.setInterval(() => setSeconden((s) => s + 1), 1000);
+    if (gestartOp === null) return;
+    const interval = window.setInterval(() => setKlok(Date.now()), 1000);
     return () => window.clearInterval(interval);
-  }, [status]);
+  }, [gestartOp]);
+
+  /** Start (of hervat) het lopende stuk van de timer. */
+  function startTimer() {
+    const tijd = Date.now();
+    setGestartOp(tijd);
+    setKlok(tijd);
+  }
 
   function startFocus(metTaak = true) {
     metTransitie(() => {
       setZonderTaak(!metTaak);
-      setSeconden(0);
+      setOpgebouwdMs(0);
+      startTimer();
       setStatus("actief");
       setMeldingenTot(tijdOver(metTaak ? actieveTaak.schattingMinuten : vrijeFocusMinuten));
       // Op mobiel start het studiemateriaal als ingeklapte sheet
@@ -84,7 +99,8 @@ export default function Dashboard() {
   function stopFocus() {
     metTransitie(() => {
       setStatus("gestopt");
-      setSeconden(0);
+      setGestartOp(null);
+      setOpgebouwdMs(0);
       // Na het stoppen staat de laatst gekozen taak weer klaar
       setZonderTaak(false);
     });
@@ -97,15 +113,26 @@ export default function Dashboard() {
   }
 
   function togglePauze() {
-    setStatus((s) => (s === "actief" ? "gepauzeerd" : "actief"));
+    if (status === "actief" && gestartOp !== null) {
+      // Pauze: het lopende stuk bij de opgebouwde tijd tellen en de klok stilzetten
+      setOpgebouwdMs((ms) => ms + (Date.now() - gestartOp));
+      setGestartOp(null);
+      setStatus("gepauzeerd");
+    } else {
+      startTimer();
+      setStatus("actief");
+    }
   }
 
-  // Esc stopt de focusmodus
+  // Esc stopt de focusmodus. useEffectEvent: de handler ziet altijd de nieuwste
+  // stopFocus, zonder dat de listener bij elke render opnieuw gekoppeld wordt.
+  const onEscape = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key === "Escape") stopFocus();
+  });
+
   useEffect(() => {
     if (!focusModus) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") stopFocus();
-    }
+    const onKeyDown = (event: KeyboardEvent) => onEscape(event);
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [focusModus]);

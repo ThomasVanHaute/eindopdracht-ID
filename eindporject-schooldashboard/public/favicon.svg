@@ -4,8 +4,8 @@
     .symbool { stroke: #ffffff; }
     /* Donker thema: lichter vlak zodat het icoon zichtbaar blijft op een donkere tabbalk */
     @media (prefers-color-scheme: dark) {
-      .vlak { fill: #8fb4d3; }
-      .symbool { stroke: #121416; }
+      .vlak { fill: #85a3ba; }
+      .symbool { stroke: #171a1c; }
     }
   </style>
   <rect class="vlak" width="32" height="32" rx="8"/>

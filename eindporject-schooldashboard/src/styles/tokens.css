@@ -13,41 +13,39 @@
    1. BASE TOKENS
    --------------------------------------------------------------------- */
 :root {
-  /* Grijzen (neutraal) */
-  --grey-0: #ffffff;
-  --grey-50: #f3f4f4;
-  --grey-100: #e8eaeb;
-  --grey-200: #dcdddd;
-  --grey-300: #b9babb;
-  --grey-350: #a3a6a8;
-  --grey-400: #8b8d8e;
-  --grey-450: #73787c;
-  --grey-500: #5d5f60;
-  --grey-700: #3d4246;
-  --grey-750: #2e3337;
-  --grey-800: #2a2e31;
-  --grey-850: #23272a;
-  --grey-900: #1b1e20;
-  --grey-925: #171a1c;
-  --grey-950: #121416;
+  /* Kleuren: zelfde namen en waarden als de Figma-collectie "Colors" */
+  --gray-0: #ffffff;
+  --gray-10: #f3f4f4;
+  --gray-20: #dcdddd;
+  --gray-30: #b9babb;
+  --gray-40: #a2a3a4;
+  --gray-50: #8b8d8e;
+  --gray-60: #747677;
+  --gray-70: #5d5f60;
+  --gray-80: #454849;
+  --gray-90: #2e3133;
+  --gray-100: #171a1c;
 
-  /* Blauw (merkkleur) */
-  --blue-100: #d6e0e8;
-  --blue-200: #b5cfe4;
-  --blue-300: #8fb4d3;
-  --blue-400: #6c9cc2;
-  --blue-500: #5c84a3;
-  --blue-600: #3a6f98;
-  --blue-700: #33658c;
-  --blue-750: #2f5f85;
-  --blue-800: #295170;
-  --blue-900: #1f3446;
+  --blue-10: #f5f7f9;
+  --blue-20: #d6e0e8;
+  --blue-30: #adc1d1;
+  --blue-40: #85a3ba;
+  --blue-50: #5c84a3;
+  --blue-60: #33658c;
+  --blue-70: #295170;
+  --blue-80: #1f3d54;
+  --blue-90: #142838;
+  --blue-100: #0a141c;
 
-  /* Groen (succes) */
-  --green-400: #5cc48a;
-  --green-600: #30965c;
+  --green: #30965c;
+  --amber: #c07300;
+  --red: #df5a55;
+  --green-alpha-12: rgb(48 150 92 / 0.12);
+  --amber-alpha-12: rgb(192 115 0 / 0.12);
+  --red-alpha-12: rgb(223 90 85 / 0.12);
+  --gray-100-alpha-60: rgb(23 26 28 / 0.6);
 
-  /* Transparant zwart voor schaduwen */
+  /* Schaduwen (geen Figma-variabele: Figma heeft geen effect styles) */
   --black-12: rgb(0 0 0 / 0.12);
   --black-50: rgb(0 0 0 / 0.5);
 
@@ -113,38 +111,54 @@
 :root {
   color-scheme: light dark;
 
-  /* Kleuren – tekst */
-  --color-normal: light-dark(var(--grey-925), var(--grey-100));
-  --color-soft: light-dark(var(--grey-500), var(--grey-350));
-  --color-brand: light-dark(var(--blue-700), var(--blue-300));
-  --color-brand-dark: light-dark(var(--blue-800), var(--blue-200));
-  --color-on-brand: var(--grey-0);
-  --color-success: light-dark(var(--green-600), var(--green-400));
+  /* Kleuren: zelfde namen als de Figma-collectie "Theme" (modes Light en Dark) */
 
-  /* Kleuren – achtergrond */
-  --background-layer-1: light-dark(var(--grey-50), var(--grey-950));
-  --background-layer-2: light-dark(var(--grey-0), var(--grey-900));
-  --background-layer-3: light-dark(var(--grey-0), var(--grey-850));
-  --background-layer-4: light-dark(var(--grey-200), var(--grey-750));
-  --background-brand: light-dark(var(--blue-700), var(--blue-600));
-  --background-brand-hover: light-dark(var(--blue-800), var(--blue-750));
-  --background-brand-light: light-dark(var(--blue-100), var(--blue-900));
+  /* Tekst */
+  --color-normal: light-dark(var(--gray-100), var(--gray-10));
+  --color-soft: light-dark(var(--gray-70), var(--gray-30));
+  --color-light: light-dark(var(--gray-60), var(--gray-40));
+  --color-brand: light-dark(var(--blue-60), var(--blue-30));
+  --color-brand-light: light-dark(var(--blue-50), var(--blue-40));
+  --color-brand-dark: light-dark(var(--blue-70), var(--blue-20));
+  --color-on-brand: light-dark(var(--gray-0), var(--gray-100));
+  --color-success: var(--green);
+  --color-warning: var(--amber);
+  --color-error: var(--red);
 
-  /* Kleuren – randen */
-  --border-color-soft: light-dark(var(--grey-200), var(--grey-800));
-  --border-color-normal: light-dark(var(--grey-300), var(--grey-700));
-  --border-color-hard: light-dark(var(--grey-400), var(--grey-450));
-  --border-color-brand: light-dark(var(--blue-700), var(--blue-400));
+  /* Achtergrond */
+  --background-layer-1: light-dark(var(--gray-10), var(--gray-100));
+  --background-layer-2: light-dark(var(--gray-0), var(--gray-90));
+  --background-layer-3: light-dark(var(--gray-0), var(--gray-100));
+  --background-layer-4: light-dark(var(--gray-20), var(--gray-80));
+  --background-brand: light-dark(var(--blue-60), var(--blue-40));
+  --background-brand-light: light-dark(var(--blue-20), var(--blue-90));
+  --background-brand-dark: light-dark(var(--blue-70), var(--blue-30));
+  --background-success: var(--green-alpha-12);
+  --background-warning: var(--amber-alpha-12);
+  --background-error: var(--red-alpha-12);
+  --background-backdrop: var(--gray-100-alpha-60);
+  --background-control: var(--gray-50);
 
-  /* Kleuren – grafieken */
-  --chart-default: var(--blue-500);
-  --chart-highlight: light-dark(var(--blue-800), var(--blue-300));
-  --chart-empty: light-dark(var(--grey-200), var(--grey-750));
+  /* Randen */
+  --border-color-soft: light-dark(var(--gray-20), var(--gray-90));
+  --border-color-normal: light-dark(var(--gray-30), var(--gray-80));
+  --border-color-hard: var(--gray-50);
+  --border-color-brand: light-dark(var(--blue-60), var(--blue-30));
+  --border-color-error: var(--red);
+
+  /* Focusring */
+  --outline-color-default: light-dark(var(--blue-60), var(--blue-30));
+  --outline-color-error: var(--red);
+
+  /* Grafieken */
+  --chart-default: var(--blue-50);
+  --chart-highlight: light-dark(var(--blue-70), var(--blue-30));
+  --chart-empty: light-dark(var(--gray-20), var(--gray-80));
 
   /* Logo */
-  --logo-mark: light-dark(var(--blue-700), var(--blue-600));
-  --logo-symbol: var(--grey-0);
-  --logo-text: light-dark(var(--grey-925), var(--grey-100));
+  --logo-mark: light-dark(var(--blue-60), var(--blue-40));
+  --logo-symbol: light-dark(var(--gray-0), var(--gray-100));
+  --logo-text: light-dark(var(--gray-100), var(--gray-10));
 
   /* Spacing */
   --space-1: var(--size-1);
