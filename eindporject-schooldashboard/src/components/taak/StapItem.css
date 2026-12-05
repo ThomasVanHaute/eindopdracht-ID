@@ -22,10 +22,12 @@
   transition: background-size var(--duration-slow) var(--ease-out);
 }
 
-.stap__label--done {
+/* :has(): de rij weet zelf of haar checkbox aangevinkt is,
+   React hoeft geen extra class te zetten */
+.stap:has(input:checked) .stap__label {
   color: var(--color-soft);
 }
 
-.stap__label--done .stap__tekst {
+.stap:has(input:checked) .stap__tekst {
   background-size: 100% var(--border-width);
 }

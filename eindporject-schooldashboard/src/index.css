@@ -14,8 +14,13 @@ body {
   padding: 0;
 }
 
+/* Geen vaste px: 100% = de lettergrootte die de gebruiker instelde */
+html {
+  font-size: 100%;
+}
+
 body {
-  min-height: 100vh;
+  min-block-size: 100dvh;
   background: var(--background-layer-1);
   color: var(--color-normal);
   font-family: var(--type-family-body);
@@ -56,8 +61,27 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--border-color-brand);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--border-color-brand);
+  outline-offset: var(--focus-ring);
+}
+
+/* Skiplink: eerste tabstop, enkel zichtbaar bij toetsenbordfocus */
+.skiplink {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--background-brand);
+  color: var(--color-on-brand);
+  font-weight: var(--type-weight-bold);
+  translate: 0 calc(-100% - var(--space-4));
+  transition: translate var(--duration) var(--ease-out);
+}
+
+.skiplink:focus-visible {
+  translate: 0 0;
 }
 
 .visually-hidden {

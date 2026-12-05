@@ -1,5 +1,6 @@
-import { PanelRight, PanelRightOpen } from "lucide-react";
+import { ChevronDown, ChevronUp, PanelRight, PanelRightOpen } from "lucide-react";
 import type { BestandGroep } from "../../types";
+import { cx } from "../../utils";
 import Groepstitel from "../ui/Groepstitel";
 import IconButton from "../ui/IconButton";
 import Kaart from "../ui/Kaart";
@@ -12,20 +13,27 @@ interface StudiemateriaalProps {
   groepen: BestandGroep[];
   ingeklapt: boolean;
   onToggle: () => void;
+  /** Mobiel: bottom sheet onderaan het scherm in plaats van een kaart in de rechterkolom */
+  sheet?: boolean;
 }
 
-export default function Studiemateriaal({ kruimelpad, groepen, ingeklapt, onToggle }: StudiemateriaalProps) {
+export default function Studiemateriaal({ kruimelpad, groepen, ingeklapt, onToggle, sheet = false }: StudiemateriaalProps) {
+  const aantal = groepen.reduce((totaal, groep) => totaal + groep.bestanden.length, 0);
+  const iconen = sheet ? { open: ChevronDown, dicht: ChevronUp } : { open: PanelRight, dicht: PanelRightOpen };
+  const ondertitel =
+    sheet && ingeklapt ? `${aantal} bestanden · blijft beschikbaar tijdens je focus` : "Blijft beschikbaar tijdens je focus";
+
   return (
     <Kaart
-      className={`studiemateriaal ${ingeklapt ? "studiemateriaal--ingeklapt" : ""}`}
+      className={cx("studiemateriaal", ingeklapt && "studiemateriaal--ingeklapt", sheet && "studiemateriaal--sheet")}
       titel="Studiemateriaal"
       titelId="studiemateriaal-titel"
-      ondertitel="Blijft beschikbaar tijdens je focus"
-      transitie={{ naam: "studiemateriaal", kant: "rechts" }}
+      ondertitel={ondertitel}
+      transitie={{ naam: "studiemateriaal", kant: sheet ? "onder" : "rechts" }}
       actie={
         <IconButton
-          icoon={ingeklapt ? PanelRightOpen : PanelRight}
-          label={ingeklapt ? "Paneel uitklappen" : "Paneel inklappen"}
+          icoon={ingeklapt ? iconen.dicht : iconen.open}
+          label={ingeklapt ? "Studiemateriaal uitklappen" : "Studiemateriaal inklappen"}
           aria-expanded={!ingeklapt}
           aria-controls="studiemateriaal-inhoud"
           onClick={onToggle}

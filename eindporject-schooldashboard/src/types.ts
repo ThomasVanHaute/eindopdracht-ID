@@ -6,6 +6,8 @@ export interface KalenderItem {
   start: number; // uur als decimaal, bv. 8.5 = 08:30
   einde: number;
   lokaal?: string;
+  /** Soort activiteit, bv. "Les" of "Werk" (getoond in het mobiele dagoverzicht) */
+  soort?: string;
   type: KalenderType;
 }
 
@@ -16,12 +18,18 @@ export interface Stap {
 }
 
 export interface Taak {
+  id: string;
   titel: string;
   vak: string;
   deadline: string;
   schatting: string;
+  /** Geschatte duur in minuten: bepaalt tot wanneer meldingen uit staan tijdens de focus */
+  schattingMinuten: number;
   schattingUitleg: string;
   stappen: Stap[];
+  /** Pad naar de taak in Leho, getoond boven het studiemateriaal */
+  kruimelpad: string[];
+  studiemateriaal: BestandGroep[];
 }
 
 export type DeadlineStatus = "niet-ingediend" | "ingediend";
@@ -32,6 +40,8 @@ export interface DeadlineItem {
   vak: string;
   datum: string;
   status: DeadlineStatus;
+  /** Taak die opent als je op de deadline klikt */
+  taakId: string;
 }
 
 export interface FocusDag {

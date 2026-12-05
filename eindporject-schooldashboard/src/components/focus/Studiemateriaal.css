@@ -30,3 +30,31 @@
   flex-direction: column;
   gap: var(--space-4);
 }
+
+/* Mobiel: bottom sheet die over de inhoud ligt, met een greep bovenaan */
+.studiemateriaal--sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  max-block-size: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-start: var(--space-6);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-block-end: 0;
+  box-shadow: var(--shadow-sheet);
+}
+
+.studiemateriaal--sheet::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: var(--space-8);
+  block-size: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--border-color-normal);
+}

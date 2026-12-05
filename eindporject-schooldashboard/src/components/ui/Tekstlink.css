@@ -1,0 +1,23 @@
+.tekstlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-brand);
+  white-space: nowrap;
+  border-radius: var(--radius-s);
+}
+
+.tekstlink:hover {
+  text-decoration: underline;
+}
+
+.tekstlink__icoon {
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+  stroke-width: var(--icon-stroke);
+  transition: translate var(--duration-medium) var(--ease-out);
+}
+
+.tekstlink:hover .tekstlink__icoon {
+  translate: var(--space-1) 0;
+}

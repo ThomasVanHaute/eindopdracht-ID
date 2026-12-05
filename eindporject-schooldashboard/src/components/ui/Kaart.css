@@ -7,7 +7,10 @@
   border: var(--border-width) solid var(--border-color-normal);
   border-radius: var(--radius-l);
   overflow: clip;
-  width: 100%;
+  inline-size: 100%;
+  /* Elke kaart is een container: inhoud past zich aan de breedte van de
+     kaart aan, niet aan die van het scherm */
+  container: kaart / inline-size;
 }
 
 .kaart__kop {
@@ -33,7 +36,8 @@
 /* Elke kaart krijgt een eigen naam, zodat ze apart in- en uitschuift
    in plaats van van grootte te morphen naar een andere kaart */
 .kaart--transitie-links,
-.kaart--transitie-rechts {
+.kaart--transitie-rechts,
+.kaart--transitie-onder {
   view-transition-name: var(--transitie-naam);
 }
 
@@ -43,4 +47,8 @@
 
 .kaart--transitie-rechts {
   view-transition-class: kaart-rechts;
+}
+
+.kaart--transitie-onder {
+  view-transition-class: kaart-onder;
 }

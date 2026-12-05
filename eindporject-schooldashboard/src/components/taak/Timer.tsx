@@ -11,7 +11,7 @@ export default function Timer({ seconden, bijschrift }: TimerProps) {
   return (
     <div className="timer" role="timer" aria-live="off">
       <div className="timer__midden">
-        <p className="text-display">{formatTimer(seconden)}</p>
+        <p className="timer__tijd text-display">{formatTimer(seconden)}</p>
         <p className="text-body text-soft">{bijschrift}</p>
       </div>
     </div>

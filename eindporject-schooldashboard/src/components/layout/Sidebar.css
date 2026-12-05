@@ -6,7 +6,7 @@
   justify-content: space-between;
   inline-size: var(--sidebar-width);
   flex-shrink: 0;
-  block-size: 100vh;
+  block-size: 100dvh;
   padding: var(--space-6) var(--space-4);
   background: var(--background-layer-2);
   border-inline-end: var(--border-width) solid var(--border-color-normal);
@@ -26,4 +26,43 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+
+.sidebar__extra {
+  display: flex;
+}
+
+/* Mobiel: dezelfde navigatie wordt een tabbalk onderaan het scherm */
+@media (max-width: 48em) {
+  .sidebar {
+    position: fixed;
+    inset-block: auto 0;
+    inset-inline: 0;
+    z-index: 10;
+    inline-size: 100%;
+    block-size: auto;
+    padding: var(--space-2) var(--space-2) max(var(--space-3), env(safe-area-inset-bottom));
+    border-inline-end: 0;
+    border-block-start: var(--border-width) solid var(--border-color-normal);
+  }
+
+  .sidebar__logo,
+  .sidebar__extra {
+    display: none;
+  }
+
+  .sidebar__boven {
+    gap: 0;
+  }
+
+  .sidebar__lijst {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .sidebar__lijst > li {
+    flex: 1;
+    min-width: 0;
+  }
 }

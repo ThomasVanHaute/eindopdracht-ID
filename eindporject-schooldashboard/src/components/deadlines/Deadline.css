@@ -1,11 +1,5 @@
 .deadline {
   position: relative;
-  border-radius: var(--radius);
-  transition: background-color var(--duration) var(--ease-out);
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-2);
 }
 
 .deadline:not(:last-child)::after {
@@ -15,6 +9,35 @@
   inset-block-end: 0;
   block-size: var(--border-width);
   background: var(--border-color-normal);
+}
+
+.deadline__knop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease-out),
+    scale var(--duration) var(--ease-out);
+}
+
+.deadline__knop:hover {
+  background: var(--background-layer-1);
+}
+
+.deadline__knop:active {
+  scale: var(--press-scale);
+}
+
+/* De deadline van de taak die nu open staat */
+.deadline__knop[aria-current="true"] {
+  background: var(--background-brand-light);
 }
 
 .deadline__tekst {
@@ -29,6 +52,11 @@
   white-space: nowrap;
 }
 
-.deadline:hover {
-  background: var(--background-layer-1);
+/* Container query: in een smalle kaart komt de datum onder de titel */
+@container kaart (width < 16rem) {
+  .deadline__knop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
 }

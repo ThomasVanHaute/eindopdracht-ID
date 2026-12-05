@@ -10,7 +10,7 @@ interface KaartProps {
   children?: ReactNode;
   className?: string;
   /** Naam en kant voor de view transition van de focusmodus */
-  transitie?: { naam: string; kant: "links" | "rechts" };
+  transitie?: { naam: string; kant: "links" | "rechts" | "onder" };
 }
 
 export default function Kaart({ titel, titelId, ondertitel, actie, kop, children, className, transitie }: KaartProps) {

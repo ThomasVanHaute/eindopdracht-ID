@@ -1,0 +1,71 @@
+.dagoverzicht {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dagoverzicht__item {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.dagoverzicht__item--volgende {
+  background: var(--background-brand-light);
+}
+
+.dagoverzicht__item--voorbij {
+  color: var(--color-soft);
+}
+
+.dagoverzicht__tijd {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-inline-size: 3.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dagoverzicht__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.dagoverzicht__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-soft);
+}
+
+.dagoverzicht__status-icoon {
+  inline-size: var(--icon-s);
+  block-size: var(--icon-s);
+  stroke-width: var(--icon-stroke);
+  color: var(--color-success);
+}
+
+/* "Nu"-markering tussen het verleden en de volgende activiteit */
+.dagoverzicht__nu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-brand);
+}
+
+.dagoverzicht__nu-punt {
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+}
+
+.dagoverzicht__nu-lijn {
+  flex: 1;
+  block-size: var(--border-width);
+  background: var(--border-color-brand);
+}

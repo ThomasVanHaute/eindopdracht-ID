@@ -13,7 +13,13 @@ const groepen: { status: DeadlineStatus; titel: string }[] = [
   { status: "ingediend", titel: "Ingediend" },
 ];
 
-export default function DeadlinesKaart({ deadlines }: { deadlines: DeadlineItem[] }) {
+interface DeadlinesKaartProps {
+  deadlines: DeadlineItem[];
+  actieveTaakId?: string;
+  onOpenTaak: (taakId: string) => void;
+}
+
+export default function DeadlinesKaart({ deadlines, actieveTaakId, onOpenTaak }: DeadlinesKaartProps) {
   const [filter, setFilter] = useState<FilterWaarde>("alle");
   const zichtbareGroepen = groepen.filter((g) => filter === "alle" || g.status === filter);
 
@@ -45,7 +51,14 @@ export default function DeadlinesKaart({ deadlines }: { deadlines: DeadlineItem[
               <Groepstitel id={id} titel={groep.titel} aantal={items.length} />
               <ul>
                 {items.map((d) => (
-                  <Deadline key={d.id} titel={d.titel} vak={d.vak} datum={d.datum} />
+                  <Deadline
+                    key={d.id}
+                    titel={d.titel}
+                    vak={d.vak}
+                    datum={d.datum}
+                    actief={d.taakId === actieveTaakId}
+                    onOpen={() => onOpenTaak(d.taakId)}
+                  />
                 ))}
               </ul>
             </section>

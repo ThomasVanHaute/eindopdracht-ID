@@ -47,6 +47,6 @@
 }
 
 .tab:has(input:focus-visible) {
-  outline: 2px solid var(--border-color-brand);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--border-color-brand);
+  outline-offset: var(--focus-ring);
 }

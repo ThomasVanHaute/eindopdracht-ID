@@ -46,3 +46,14 @@
 .knop:active {
   scale: var(--press-scale);
 }
+
+.knop:disabled {
+  cursor: not-allowed;
+  color: var(--color-soft);
+  border-color: var(--border-color-normal);
+  background: var(--background-layer-1);
+}
+
+.knop:disabled:active {
+  scale: 1;
+}

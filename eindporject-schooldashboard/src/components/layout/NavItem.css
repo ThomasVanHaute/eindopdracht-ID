@@ -36,3 +36,55 @@
   flex: 1;
   min-width: 0;
 }
+
+.navitem__icoonvak {
+  position: relative;
+  display: inline-flex;
+}
+
+.navitem__badge {
+  display: contents;
+}
+
+/* Mobiel (tabbalk): icoon boven het label, actief = pil rond het icoon */
+@media (max-width: 48em) {
+  .navitem {
+    position: relative;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-1) 0;
+    font-size: var(--type-scale-1);
+    line-height: var(--type-line-height-1);
+    text-align: center;
+  }
+
+  .navitem:hover,
+  .navitem[aria-current="page"] {
+    background: transparent;
+  }
+
+  .navitem__icoonvak {
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-full);
+    transition: background-color var(--duration-medium) var(--ease-out);
+  }
+
+  .navitem[aria-current="page"] .navitem__icoonvak {
+    background: var(--background-brand-light);
+  }
+
+  .navitem__label {
+    flex: none;
+    inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Badge rechtsboven op het icoon */
+  .navitem__badge .badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(50% + var(--space-2));
+  }
+}

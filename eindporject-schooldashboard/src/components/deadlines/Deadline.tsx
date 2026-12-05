@@ -4,16 +4,24 @@ interface DeadlineProps {
   titel: string;
   vak: string;
   datum: string;
+  /** Deze deadline hoort bij de taak die nu open staat */
+  actief?: boolean;
+  onOpen: () => void;
 }
 
-export default function Deadline({ titel, vak, datum }: DeadlineProps) {
+/** Deadline als knop: klikken maakt de bijhorende taak de actieve taak. */
+export default function Deadline({ titel, vak, datum, actief = false, onOpen }: DeadlineProps) {
   return (
     <li className="deadline">
-      <div className="deadline__tekst">
-        <p className="text-body-bold">{titel}</p>
-        <p className="text-small text-soft">{vak}</p>
-      </div>
-      <p className="deadline__datum text-body-medium">{datum}</p>
+      <button type="button" className="deadline__knop" aria-current={actief ? "true" : undefined} onClick={onOpen}>
+        <span className="deadline__tekst">
+          <span className="visually-hidden">Taak openen: </span>
+          <span className="text-body-bold">{titel}</span>
+          <span className="text-small text-soft">{vak}</span>
+        </span>
+        <span className="deadline__datum text-body-medium">{datum}</span>
+        {actief && <span className="visually-hidden"> (actieve taak)</span>}
+      </button>
     </li>
   );
 }

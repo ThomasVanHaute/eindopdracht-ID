@@ -13,7 +13,7 @@ export default function StapItem({ id, label, done, onToggle }: StapItemProps) {
   return (
     <li className="stap">
       <Checkbox id={inputId} checked={done} onChange={() => onToggle(id)} />
-      <label htmlFor={inputId} className={`stap__label text-body ${done ? "stap__label--done" : ""}`}>
+      <label htmlFor={inputId} className="stap__label text-body">
         <span className="stap__tekst">{label}</span>
       </label>
     </li>

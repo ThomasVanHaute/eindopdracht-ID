@@ -1,0 +1,36 @@
+.focusbalk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  view-transition-name: focusbalk;
+}
+
+.focusbalk__rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.focusbalk__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--background-brand-light);
+  color: var(--color-brand-dark);
+}
+
+.focusbalk__status-icoon,
+.focusbalk__meldingen-icoon {
+  inline-size: var(--icon-m);
+  block-size: var(--icon-m);
+  stroke-width: var(--icon-stroke);
+}
+
+.focusbalk__meldingen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

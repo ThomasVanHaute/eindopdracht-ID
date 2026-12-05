@@ -57,6 +57,6 @@
 }
 
 .checkbox__input:focus-visible + .checkbox__vak {
-  outline: 2px solid var(--border-color-brand);
-  outline-offset: 2px;
+  outline: var(--focus-ring) solid var(--border-color-brand);
+  outline-offset: var(--focus-ring);
 }

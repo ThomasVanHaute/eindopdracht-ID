@@ -1,4 +1,5 @@
 import Avatar from "../ui/Avatar";
+import Logo from "./Logo";
 import "./Topbar.css";
 
 interface TopbarProps {
@@ -10,7 +11,11 @@ interface TopbarProps {
 export default function Topbar({ datum, initialen, naam }: TopbarProps) {
   return (
     <header className="topbar">
-      <p className="text-body text-soft">{datum}</p>
+      {/* Op mobiel verdwijnt de sidebar, dan staat het logo hier */}
+      <div className="topbar__logo">
+        <Logo />
+      </div>
+      <p className="topbar__datum text-body text-soft">{datum}</p>
       <div className="topbar__acties">
         <Avatar initialen={initialen} naam={naam} />
       </div>

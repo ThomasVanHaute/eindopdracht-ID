@@ -1,75 +1,28 @@
-# React + TypeScript + Vite
+# Kalm – studiedashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Opstarten
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Interacties
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Een stap afvinken** (`components/taak/StapItem`): het vinkje springt in, de doorhaling groeit over de tekst en het segment in de stappenbalk vult zich.
+2. **Focustijd wisselen tussen week en semester** (`components/focustijd/Staafgrafiek`): de staven van de SVG-grafiek groeien gestaffeld omhoog uit de nullijn.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## CSS-features
 
-```
+1. **Container queries**: elke kaart is een container. In een smalle kaart komen de cijfers bij Focustijd en de datum bij een deadline onder elkaar (`FocustijdKaart.css`, `Deadline.css`). De timer gebruikt `cqi` om nooit breder te zijn dan het taakpaneel (`Timer.css`).
+2. **`:has()`**: een afgevinkte stap wordt gestijld met `.stap:has(input:checked)` (`StapItem.css`), de filter met `.tab:has(input:checked)` (`Tabgroep.css`).
+
+## View transition
+
+**Focusmodus starten en stoppen** (`metTransitie()` in `pages/Dashboard.tsx`, CSS in `styles/animations.css`). De kaarten links en rechts schuiven uit en de focuskaarten schuiven in. Op mobiel schuift het studiemateriaal van onderen in.
+
+## Afwijkingen van het design
+
+- **Focustab** (verticale tab rechts) is niet gebouwd. De focus start via "Start focus".
+- **"Starten zonder taak"** vervangt "Andere taak kiezen": de focus start zonder taak, met alleen de timer.
+- **Deadlines zijn klikbaar**: een klik maakt de bijhorende taak de actieve taak.

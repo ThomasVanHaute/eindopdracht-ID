@@ -1,10 +1,10 @@
 .dagkalender {
-  --uur-hoogte: 54px;
+  --uur-hoogte: 3.375rem;
   --kalender-label-breedte: var(--space-8);
   --kalender-lijn-inset: var(--space-9);
   --kalender-blok-inset: calc(var(--space-9) + var(--space-1));
   --kalender-offset: calc(var(--type-line-height-1) / 2);
-  --kalender-tussenruimte: 2px;
+  --kalender-tussenruimte: calc(var(--border-width) * 2);
 
   position: relative;
   inline-size: 100%;

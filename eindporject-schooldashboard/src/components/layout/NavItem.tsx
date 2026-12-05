@@ -12,6 +12,7 @@ interface NavItemProps {
 }
 
 export default function NavItem({ label, icoon: Icoon, actief = false, badge, badgeLabel, onClick }: NavItemProps) {
+  const toonBadge = badge !== undefined && badge > 0;
   return (
     <a
       href="#"
@@ -22,9 +23,16 @@ export default function NavItem({ label, icoon: Icoon, actief = false, badge, ba
         onClick?.();
       }}
     >
-      <Icoon className="navitem__icoon" aria-hidden="true" />
+      <span className="navitem__icoonvak">
+        <Icoon className="navitem__icoon" aria-hidden="true" />
+      </span>
       <span className="navitem__label">{label}</span>
-      {badge !== undefined && badge > 0 && <Badge waarde={badge} label={badgeLabel} />}
+      {/* Op mobiel staat de badge rechtsboven op het icoon, op desktop achteraan (zie CSS) */}
+      {toonBadge && (
+        <span className="navitem__badge">
+          <Badge waarde={badge} label={badgeLabel} />
+        </span>
+      )}
     </a>
   );
 }

@@ -1,7 +1,7 @@
 .dashboard {
   display: flex;
   align-items: flex-start;
-  min-block-size: 100vh;
+  min-block-size: 100dvh;
   background: var(--background-layer-1);
 }
 
@@ -14,11 +14,30 @@
   padding: var(--space-6) var(--space-9) var(--space-6) var(--space-8);
 }
 
+.dashboard__main:focus {
+  outline: none;
+}
+
+/* De DOM-volgorde is midden → links → rechts (logische tabvolgorde);
+   grid-template-areas zet ze visueel op de juiste plaats */
 .dashboard__kolommen {
   display: grid;
   grid-template-columns: var(--column-left) minmax(0, 1fr) var(--column-right);
+  grid-template-areas: "links midden rechts";
   gap: var(--space-7);
   align-items: start;
+}
+
+.dashboard__links {
+  grid-area: links;
+}
+
+.dashboard__midden {
+  grid-area: midden;
+}
+
+.dashboard__rechts {
+  grid-area: rechts;
 }
 
 .dashboard__links,
@@ -31,7 +50,7 @@
   animation: fade-in-up var(--duration-slow) var(--ease-out) calc(var(--volgorde) * var(--stagger) * 2) backwards;
 }
 
-/* Bij laden verschijnen de kolommen na elkaar */
+/* Bij laden verschijnen de kolommen na elkaar (visueel van links naar rechts) */
 .dashboard__links {
   --volgorde: 0;
 }
@@ -48,26 +67,64 @@
   animation: fade-in var(--duration-slow) var(--ease-out) backwards;
 }
 
-/* Kleinere schermen: rechterkolom onder het midden */
-@media (max-width: 1200px) {
+/* Tablet: rechterkolom onder links + midden */
+@media (max-width: 75em) {
   .dashboard__kolommen {
     grid-template-columns: var(--column-left) minmax(0, 1fr);
+    grid-template-areas:
+      "links midden"
+      "rechts rechts";
   }
 
   .dashboard__rechts {
-    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--column-right), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--column-right), 100%), 1fr));
     align-items: start;
   }
 }
 
-@media (max-width: 900px) {
-  .dashboard__kolommen {
-    grid-template-columns: minmax(0, 1fr);
+/* Smal: alles in één kolom, de taak bovenaan */
+@media (max-width: 60em) {
+  .dashboard__main {
+    padding-inline: var(--space-6);
   }
 
-  .dashboard__midden {
-    order: -1;
+  .dashboard__kolommen {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "midden"
+      "links"
+      "rechts";
+  }
+}
+
+/* Mobiel: sidebar wordt tabbalk onderaan, dus ruimte onderaan vrijhouden */
+@media (max-width: 48em) {
+  .dashboard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard__main {
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5) calc(var(--tabbalk-hoogte) + var(--space-6));
+  }
+
+  .dashboard__kolommen {
+    gap: var(--space-6);
+  }
+
+  .dashboard__rechts {
+    gap: var(--space-6);
+  }
+
+  /* Focusmodus op mobiel: geen tabbalk, wel de studiemateriaal-sheet onderaan.
+     :has() kijkt of er een sheet in de pagina zit en houdt er ruimte voor vrij */
+  .dashboard--focus .sidebar {
+    display: none;
+  }
+
+  .dashboard:has(.studiemateriaal--sheet) .dashboard__main {
+    padding-block-end: calc(var(--sheet-kop-hoogte) + var(--space-6));
   }
 }

@@ -1,158 +1,240 @@
-﻿/* Design tokens uit Figma (Eindopdracht – Kalm) */
+﻿/* =====================================================================
+   Design system Kalm – twee lagen, net zoals in Figma
+   1. Base tokens   : de ruwe waarden (paletten, schalen). Nooit
+                      rechtstreeks gebruiken in componenten.
+   2. Design tokens : betekenisvolle namen (zelfde namen als de Figma-
+                      variabelen) die naar een base token verwijzen.
+                      Componenten gebruiken ALLEEN deze laag.
+   Tekst, spacing en componentmaten staan in rem, zodat de lettergrootte
+   die de gebruiker in de browser instelt gerespecteerd wordt.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. BASE TOKENS
+   --------------------------------------------------------------------- */
+:root {
+  /* Grijzen (neutraal) */
+  --grey-0: #ffffff;
+  --grey-50: #f3f4f4;
+  --grey-100: #e8eaeb;
+  --grey-200: #dcdddd;
+  --grey-300: #b9babb;
+  --grey-350: #a3a6a8;
+  --grey-400: #8b8d8e;
+  --grey-450: #73787c;
+  --grey-500: #5d5f60;
+  --grey-700: #3d4246;
+  --grey-750: #2e3337;
+  --grey-800: #2a2e31;
+  --grey-850: #23272a;
+  --grey-900: #1b1e20;
+  --grey-925: #171a1c;
+  --grey-950: #121416;
+
+  /* Blauw (merkkleur) */
+  --blue-100: #d6e0e8;
+  --blue-200: #b5cfe4;
+  --blue-300: #8fb4d3;
+  --blue-400: #6c9cc2;
+  --blue-500: #5c84a3;
+  --blue-600: #3a6f98;
+  --blue-700: #33658c;
+  --blue-750: #2f5f85;
+  --blue-800: #295170;
+  --blue-900: #1f3446;
+
+  /* Groen (succes) */
+  --green-400: #5cc48a;
+  --green-600: #30965c;
+
+  /* Transparant zwart voor schaduwen */
+  --black-12: rgb(0 0 0 / 0.12);
+  --black-50: rgb(0 0 0 / 0.5);
+
+  /* Maatschaal (1 stap = 4px bij een standaard lettergrootte van 16px) */
+  --size-1: 0.25rem;
+  --size-2: 0.5rem;
+  --size-3: 0.75rem;
+  --size-4: 1rem;
+  --size-5: 1.25rem;
+  --size-6: 1.5rem;
+  --size-7: 2rem;
+  --size-8: 2.5rem;
+  --size-9: 3rem;
+
+  /* Letterschaal (ratio 1.25) */
+  --font-size-13: 0.8125rem;
+  --font-size-16: 1rem;
+  --font-size-20: 1.25rem;
+  --font-size-25: 1.5625rem;
+  --font-size-31: 1.9375rem;
+  --font-size-61: 3.8125rem;
+
+  --line-height-20: 1.25rem;
+  --line-height-24: 1.5rem;
+  --line-height-28: 1.75rem;
+  --line-height-32: 2rem;
+  --line-height-40: 2.5rem;
+  --line-height-64: 4rem;
+
+  /* Lettertypes en gewichten */
+  --font-config: "config-variable", "Config Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-acumin: "acumin-pro", "Acumin Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+
+  /* Hoeken */
+  --corner-6: 0.375rem;
+  --corner-12: 0.75rem;
+  --corner-24: 1.5rem;
+  --corner-round: 999px;
+
+  /* Lijndiktes (geen tekst, dus px mag) */
+  --line-1: 1px;
+  --line-1-5: 1.5px;
+  --line-2: 2px;
+  --line-3: 3px;
+
+  /* Tijd en easing */
+  --time-150: 150ms;
+  --time-250: 250ms;
+  --time-400: 400ms;
+  --curve-out: cubic-bezier(0.2, 0, 0, 1);
+  --curve-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --curve-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------------------
+   2. DESIGN TOKENS
+   light-dark(licht, donker) kiest automatisch de waarde die past bij
+   het thema van het besturingssysteem (dankzij color-scheme).
+   --------------------------------------------------------------------- */
 :root {
   color-scheme: light dark;
 
   /* Kleuren – tekst */
-  --color-normal: #171a1c;
-  --color-soft: #5d5f60;
-  --color-brand: #33658c;
-  --color-brand-dark: #295170;
-  --color-on-brand: #ffffff;
+  --color-normal: light-dark(var(--grey-925), var(--grey-100));
+  --color-soft: light-dark(var(--grey-500), var(--grey-350));
+  --color-brand: light-dark(var(--blue-700), var(--blue-300));
+  --color-brand-dark: light-dark(var(--blue-800), var(--blue-200));
+  --color-on-brand: var(--grey-0);
+  --color-success: light-dark(var(--green-600), var(--green-400));
 
   /* Kleuren – achtergrond */
-  --background-layer-1: #f3f4f4;
-  --background-layer-2: #ffffff;
-  --background-layer-3: #ffffff;
-  --background-layer-4: #dcdddd;
-  --background-brand: #33658c;
-  --background-brand-hover: #295170;
-  --background-brand-light: #d6e0e8;
+  --background-layer-1: light-dark(var(--grey-50), var(--grey-950));
+  --background-layer-2: light-dark(var(--grey-0), var(--grey-900));
+  --background-layer-3: light-dark(var(--grey-0), var(--grey-850));
+  --background-layer-4: light-dark(var(--grey-200), var(--grey-750));
+  --background-brand: light-dark(var(--blue-700), var(--blue-600));
+  --background-brand-hover: light-dark(var(--blue-800), var(--blue-750));
+  --background-brand-light: light-dark(var(--blue-100), var(--blue-900));
 
   /* Kleuren – randen */
-  --border-color-soft: #dcdddd;
-  --border-color-normal: #b9babb;
-  --border-color-hard: #8b8d8e;
-  --border-color-brand: #33658c;
+  --border-color-soft: light-dark(var(--grey-200), var(--grey-800));
+  --border-color-normal: light-dark(var(--grey-300), var(--grey-700));
+  --border-color-hard: light-dark(var(--grey-400), var(--grey-450));
+  --border-color-brand: light-dark(var(--blue-700), var(--blue-400));
 
   /* Kleuren – grafieken */
-  --chart-default: #5c84a3;
-  --chart-highlight: #295170;
-  --chart-empty: #dcdddd;
+  --chart-default: var(--blue-500);
+  --chart-highlight: light-dark(var(--blue-800), var(--blue-300));
+  --chart-empty: light-dark(var(--grey-200), var(--grey-750));
 
   /* Logo */
-  --logo-mark: #33658c;
-  --logo-symbol: #ffffff;
-  --logo-text: #171a1c;
+  --logo-mark: light-dark(var(--blue-700), var(--blue-600));
+  --logo-symbol: var(--grey-0);
+  --logo-text: light-dark(var(--grey-925), var(--grey-100));
 
   /* Spacing */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-7: 32px;
-  --space-8: 40px;
-  --space-9: 48px;
+  --space-1: var(--size-1);
+  --space-2: var(--size-2);
+  --space-3: var(--size-3);
+  --space-4: var(--size-4);
+  --space-5: var(--size-5);
+  --space-6: var(--size-6);
+  --space-7: var(--size-7);
+  --space-8: var(--size-8);
+  --space-9: var(--size-9);
 
   /* Radius */
-  --radius-s: 6px;
-  --radius: 12px;
-  --radius-l: 24px;
-  --radius-full: 999px;
+  --radius-s: var(--corner-6);
+  --radius: var(--corner-12);
+  --radius-l: var(--corner-24);
+  --radius-full: var(--corner-round);
 
   /* Randdiktes */
-  --border-width: 1px;
-  --border-width-m: 1.5px;
-  --border-width-accent: 3px;
+  --border-width: var(--line-1);
+  --border-width-m: var(--line-1-5);
+  --border-width-accent: var(--line-3);
+  --focus-ring: var(--line-2);
 
   /* Typografie */
-  --type-family-body: "Config Variable", "Config", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --type-family-heading: "Acumin Pro", "Acumin Variable Concept", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --type-weight-normal: 400;
-  --type-weight-medium: 500;
-  --type-weight-bold: 600;
+  --type-family-body: var(--font-config);
+  --type-family-heading: var(--font-acumin);
+  --type-weight-normal: var(--font-weight-400);
+  --type-weight-medium: var(--font-weight-500);
+  --type-weight-bold: var(--font-weight-600);
 
-  --type-scale-1: 13px;
-  --type-scale-2: 16px;
-  --type-scale-3: 20px;
-  --type-scale-4: 25px;
-  --type-scale-5: 31px;
-  --type-scale-8: 61px;
+  --type-scale-1: var(--font-size-13);
+  --type-scale-2: var(--font-size-16);
+  --type-scale-3: var(--font-size-20);
+  --type-scale-4: var(--font-size-25);
+  --type-scale-5: var(--font-size-31);
+  --type-scale-8: var(--font-size-61);
 
-  --type-line-height-1: 20px;
-  --type-line-height-2: 24px;
-  --type-line-height-3: 28px;
-  --type-line-height-4: 32px;
-  --type-line-height-5: 40px;
-  --type-line-height-8: 64px;
+  --type-line-height-1: var(--line-height-20);
+  --type-line-height-2: var(--line-height-24);
+  --type-line-height-3: var(--line-height-28);
+  --type-line-height-4: var(--line-height-32);
+  --type-line-height-5: var(--line-height-40);
+  --type-line-height-8: var(--line-height-64);
 
   --type-tracking-small: 0.01em;
   --type-tracking-heading: -0.01em;
   --type-tracking-display: -0.02em;
 
   /* Icoongroottes */
-  --icon-s: 14px;
-  --icon-m: 16px;
-  --icon-l: 18px;
-  --icon-xl: 20px;
+  --icon-s: 0.875rem;
+  --icon-m: var(--size-4);
+  --icon-l: 1.125rem;
+  --icon-xl: var(--size-5);
   --icon-stroke: 2;
 
   /* Componentmaten */
-  --control-s: 24px;
-  --control-m: 40px;
-  --logo-size: 32px;
-  --bar-height: 8px;
-  --dot-size: 4px;
-  --sidebar-width: 240px;
-  --column-left: 280px;
-  --column-right: 320px;
-  --timer-size: 280px;
-  --timer-ring: 3.5%;
+  --control-s: var(--size-6);
+  --control-m: var(--size-8);
+  --logo-size: var(--size-7);
+  --bar-height: var(--size-2);
+  --dot-size: var(--size-1);
+  --sidebar-width: 15rem;
+  --column-left: 17.5rem;
+  --column-right: 20rem;
+  --timer-size: 17.5rem;
+  --timer-ring: 0.035;
+  --tabbalk-hoogte: 4.5rem;
+  --sheet-kop-hoogte: 5.5rem;
 
   /* Schaduw */
+  --shadow-color: light-dark(var(--black-12), var(--black-50));
   --shadow-tab: 0 1px 1.5px var(--shadow-color);
-  --shadow-color: rgb(0 0 0 / 0.12);
+  --shadow-sheet: 0 -2px 12px var(--shadow-color);
 
   /* Animatie */
-  --duration: 150ms;
-  --duration-medium: 250ms;
-  --duration-slow: 400ms;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration: var(--time-150);
+  --duration-medium: var(--time-250);
+  --duration-slow: var(--time-400);
+  --ease-out: var(--curve-out);
+  --ease-in-out: var(--curve-in-out);
+  --ease-spring: var(--curve-spring);
   --stagger: 40ms;
   --motion-offset: var(--space-2);
   --motion-offset-groot: var(--space-4);
   --press-scale: 0.97;
 }
 
-/* Donker thema – volgt automatisch het systeemthema */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Kleuren – tekst */
-    --color-normal: #e8eaeb;
-    --color-soft: #a3a6a8;
-    --color-brand: #8fb4d3;
-    --color-brand-dark: #b5cfe4;
-    --color-on-brand: #ffffff;
-
-    /* Kleuren – achtergrond */
-    --background-layer-1: #121416;
-    --background-layer-2: #1b1e20;
-    --background-layer-3: #23272a;
-    --background-layer-4: #2e3337;
-    --background-brand: #3a6f98;
-    --background-brand-hover: #4a80aa;
-    --background-brand-light: #1f3446;
-
-    /* Kleuren – randen */
-    --border-color-soft: #2a2e31;
-    --border-color-normal: #3d4246;
-    --border-color-hard: #5f6467;
-    --border-color-brand: #6c9cc2;
-
-    /* Kleuren – grafieken */
-    --chart-default: #5c84a3;
-    --chart-highlight: #8fb4d3;
-    --chart-empty: #2e3337;
-
-    /* Logo */
-    --logo-mark: #3a6f98;
-    --logo-symbol: #ffffff;
-    --logo-text: #e8eaeb;
-
-    /* Schaduw */
-    --shadow-color: rgb(0 0 0 / 0.5);
-  }
-}
+/* Breakpoints (media queries kunnen geen custom properties gebruiken,
+   daarom staan ze hier als afspraak; dezelfde waarden in src/breakpoints.ts):
+   - mobiel  : max-width 48em   (768px)  tabbalk onderaan, één kolom
+   - smal    : max-width 60em   (960px)  sidebar + één kolom
+   - tablet  : max-width 75em   (1200px) twee kolommen  */

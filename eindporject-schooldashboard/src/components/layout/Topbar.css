@@ -1,13 +1,43 @@
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "datum acties";
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-4);
   inline-size: 100%;
 }
 
+.topbar__logo {
+  grid-area: logo;
+  display: none;
+}
+
+.topbar__datum {
+  grid-area: datum;
+}
+
 .topbar__acties {
+  grid-area: acties;
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+/* Mobiel: logo en avatar bovenaan, datum eronder (zoals Figma mobiel) */
+@media (max-width: 48em) {
+  .topbar {
+    grid-template-areas:
+      "logo acties"
+      "datum datum";
+    row-gap: var(--space-3);
+  }
+
+  .topbar__logo {
+    display: block;
+  }
+
+  .topbar__datum {
+    font-size: var(--type-scale-1);
+    line-height: var(--type-line-height-1);
+  }
 }

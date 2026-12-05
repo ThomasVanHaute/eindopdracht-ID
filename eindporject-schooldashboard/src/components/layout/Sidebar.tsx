@@ -42,7 +42,7 @@ export default function Sidebar({ berichtenOngelezen = 0 }: SidebarProps) {
           </ul>
         </nav>
       </div>
-      <ul className="sidebar__lijst">
+      <ul className="sidebar__lijst sidebar__extra">
         <li>
           <NavItem
             label="Instellingen"

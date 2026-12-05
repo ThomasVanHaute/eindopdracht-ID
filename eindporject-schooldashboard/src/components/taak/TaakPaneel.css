@@ -5,6 +5,8 @@
   gap: var(--space-6);
   inline-size: 100%;
   padding-block: var(--space-2);
+  /* Container: de timer gebruikt cqi-eenheden om nooit breder te zijn dan het paneel */
+  container: taak / inline-size;
 }
 
 .taakpaneel__meta {
@@ -70,4 +72,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+/* Bij het wisselen van taak krijgt het paneel een nieuwe key en schuift het zacht in */
+.taakpaneel {
+  animation: fade-in-up var(--duration-slow) var(--ease-out) backwards;
+}
+
+.taakpaneel__titel {
+  border-radius: var(--radius-s);
+  scroll-margin-block-start: var(--space-6);
 }

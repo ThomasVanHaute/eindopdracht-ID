@@ -55,7 +55,13 @@ export default function FocustijdKaart({ data }: FocustijdKaartProps) {
           </div>
           <Voortgangsbalk waarde={huidig.totaalMinuten} max={huidig.doelMinuten} label={`${huidig.doelLabel} voortgang`} />
         </div>
-        <Staafgrafiek key={periode} dagen={huidig.dagen} label={`Focustijd per ${periode === "week" ? "dag" : "week"}`} />
+        {/* key: bij wisselen wordt de grafiek opnieuw opgebouwd, zodat de staven opnieuw animeren */}
+        <Staafgrafiek
+          key={periode}
+          dagen={huidig.dagen}
+          eenheid={periode === "week" ? "Dag" : "Week"}
+          label={`Focustijd per ${periode === "week" ? "dag deze week" : "week dit semester"}`}
+        />
       </div>
     </Kaart>
   );

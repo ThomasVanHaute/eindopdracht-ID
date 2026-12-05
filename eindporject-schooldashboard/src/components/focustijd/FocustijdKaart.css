@@ -29,3 +29,18 @@
   align-items: flex-end;
   text-align: end;
 }
+
+/* Container query: in een smalle kaart (bv. bij grote lettergrootte)
+   komen totaal en doel onder elkaar in plaats van naast elkaar */
+@container kaart (width < 15rem) {
+  .focustijd__cijfers {
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: normal;
+  }
+
+  .focustijd__doel {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
