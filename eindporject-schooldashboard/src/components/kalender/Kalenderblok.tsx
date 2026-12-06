@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import type { KalenderType } from "../../types";
 import { formatUur } from "../../utils";
 import "./Kalenderblok.css";
@@ -12,6 +13,12 @@ interface KalenderblokProps {
   lokaal?: string;
   toonInfo?: boolean;
 }
+
+/** Status niet alleen via kleur: een icoon voor wie kijkt, een verborgen tekst voor schermlezers. */
+const STATUS: Partial<Record<KalenderType, { icoon: LucideIcon; tekst: string }>> = {
+  Voorbij: { icoon: Check, tekst: "Afgelopen" },
+  Volgende: { icoon: ArrowRight, tekst: "Volgende activiteit" },
+};
 
 export default function Kalenderblok({ titel, start, einde, bereikStart, type, lokaal, toonInfo = true }: KalenderblokProps) {
   const stijl = {
@@ -29,15 +36,22 @@ export default function Kalenderblok({ titel, start, einde, bereikStart, type, l
     );
   }
 
+  const status = STATUS[type];
+  const Icoon = status?.icoon;
+
   return (
     <li className={`kalenderblok kalenderblok--${type.toLowerCase()}`} style={stijl} aria-current={type === "Volgende" ? "time" : undefined}>
-      <p className="kalenderblok__titel text-small-bold">{titel}</p>
+      <p className="kalenderblok__titel text-small-bold">
+        {status && <span className="visually-hidden">{status.tekst}: </span>}
+        {titel}
+      </p>
       {toonInfo && (
         <p className="kalenderblok__info text-small">
           <time>{tijd}</time>
           {lokaal && ` · ${lokaal}`}
         </p>
       )}
+      {Icoon && <Icoon className="kalenderblok__status" aria-hidden="true" />}
     </li>
   );
 }

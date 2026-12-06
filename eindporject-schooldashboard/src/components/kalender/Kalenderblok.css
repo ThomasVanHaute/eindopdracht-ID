@@ -16,6 +16,29 @@
   color: var(--color-soft);
 }
 
+/* Statusicoon rechtsboven (Voorbij: vinkje, Volgende: pijl), verticaal
+   gecentreerd op de eerste regel van de titel */
+.kalenderblok:has(.kalenderblok__status) {
+  padding-inline-end: calc(var(--space-2) + var(--icon-s) + var(--space-1));
+}
+
+.kalenderblok__status {
+  position: absolute;
+  inset-block-start: calc(var(--space-1) + (var(--type-line-height-1) - var(--icon-s)) / 2);
+  inset-inline-end: var(--space-2);
+  inline-size: var(--icon-s);
+  block-size: var(--icon-s);
+  stroke-width: var(--icon-stroke);
+}
+
+.kalenderblok--voorbij .kalenderblok__status {
+  color: var(--color-success);
+}
+
+.kalenderblok--volgende .kalenderblok__status {
+  color: var(--color-brand);
+}
+
 .kalenderblok--voorbij {
   color: var(--color-soft);
 }
