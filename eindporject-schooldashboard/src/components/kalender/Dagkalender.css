@@ -1,40 +1,44 @@
+/* Grid: kolom 1 = uurlabels, kolom 2 = activiteiten, één rij per kwartier.
+   De laatste rij (hoogte 0) is er voor het label van het einduur. */
 .dagkalender {
   --uur-hoogte: 3.375rem;
-  --kalender-label-breedte: var(--space-8);
-  --kalender-lijn-inset: var(--space-9);
-  --kalender-blok-inset: calc(var(--space-9) + var(--space-1));
   --kalender-offset: calc(var(--type-line-height-1) / 2);
   --kalender-tussenruimte: calc(var(--border-width) * 2);
 
-  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  grid-template-rows: repeat(var(--aantal-rijen), calc(var(--uur-hoogte) / var(--rijen-per-uur))) 0;
+  column-gap: var(--space-2);
   inline-size: 100%;
-  block-size: calc(var(--aantal-uren) * var(--uur-hoogte) + var(--type-line-height-1));
+  /* Het eerste en laatste label steken een halve regel uit */
+  padding-block: var(--kalender-offset);
 }
 
+/* Beide lijsten liggen op elkaar en nemen met subgrid de kolommen en rijen over */
 .dagkalender__uren,
 .dagkalender__blokken {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
 }
 
 .dagkalender__uur {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: calc(var(--start) * var(--uur-hoogte));
-  display: flex;
-  align-items: center;
+  grid-column: 1 / -1;
+  grid-row: var(--rij);
+  display: grid;
+  grid-template-columns: subgrid;
+  align-self: start;
   block-size: var(--type-line-height-1);
+  /* Centreert het label op de uurlijn */
+  margin-block-start: calc(var(--kalender-offset) * -1);
 }
 
 .dagkalender__uurlabel {
-  inline-size: var(--kalender-label-breedte);
   text-align: end;
 }
 
 .dagkalender__uurlijn {
-  position: absolute;
-  inset-inline: var(--kalender-lijn-inset) 0;
-  inset-block-start: 50%;
   block-size: var(--border-width);
+  margin-block-start: var(--kalender-offset);
   background: var(--border-color-soft);
 }

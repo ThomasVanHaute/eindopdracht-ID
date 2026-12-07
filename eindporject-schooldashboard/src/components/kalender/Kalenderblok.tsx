@@ -8,7 +8,10 @@ interface KalenderblokProps {
   titel: string;
   start: number;
   einde: number;
-  bereikStart: number;
+  /** Eerste rij in het grid van de dagkalender */
+  rij: number;
+  /** Aantal rijen dat het blok beslaat (= de duur) */
+  aantalRijen: number;
   type: KalenderType;
   lokaal?: string;
   toonInfo?: boolean;
@@ -20,10 +23,10 @@ const STATUS: Partial<Record<KalenderType, { icoon: LucideIcon; tekst: string }>
   Volgende: { icoon: ArrowRight, tekst: "Volgende activiteit" },
 };
 
-export default function Kalenderblok({ titel, start, einde, bereikStart, type, lokaal, toonInfo = true }: KalenderblokProps) {
+export default function Kalenderblok({ titel, start, einde, rij, aantalRijen, type, lokaal, toonInfo = true }: KalenderblokProps) {
   const stijl = {
-    "--start": start - bereikStart,
-    "--duur": einde - start,
+    "--rij": rij,
+    "--span": aantalRijen,
   } as CSSProperties;
 
   const tijd = `${formatUur(start)} – ${formatUur(einde)}`;

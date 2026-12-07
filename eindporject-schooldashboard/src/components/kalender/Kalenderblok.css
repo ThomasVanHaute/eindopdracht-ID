@@ -1,8 +1,10 @@
 .kalenderblok {
-  position: absolute;
-  inset-inline: var(--kalender-blok-inset) 0;
-  inset-block-start: calc(var(--kalender-offset) + var(--start) * var(--uur-hoogte) + var(--kalender-tussenruimte) / 2);
-  block-size: calc(var(--duur) * var(--uur-hoogte) - var(--kalender-tussenruimte));
+  /* Plaats in het grid: startrij = begintijd, aantal rijen = duur */
+  grid-column: 2;
+  grid-row: var(--rij) / span var(--span);
+  margin-block: calc(var(--kalender-tussenruimte) / 2);
+  margin-inline-start: var(--space-1);
+  position: relative; /* voor het statusicoon */
   display: flex;
   flex-direction: column;
   padding: var(--space-1) var(--space-2) 0;
